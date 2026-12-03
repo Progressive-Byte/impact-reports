@@ -23,6 +23,10 @@ connectDB();
 
 const app = express();
 
+// Keep the whole site (pages, assets, API, uploads) out of search engines.
+// Do NOT also block crawlers in robots.txt: a crawler that can't fetch a page never sees this header.
+app.use((_req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
+
 const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5174').split(',').map(s => s.trim());
 app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
