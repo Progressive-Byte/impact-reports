@@ -1,12 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SafeIcon from '../../../../common/SafeIcon';
+import { DEFAULT_REPORT_IMAGE, handleReportImageError } from '../../../../utils/reportImage';
 
 const ReportCard = ({ report }) => (
   <Link to={`/report/${report.slug || report.id}`} className="group relative rounded-[2rem] overflow-hidden bg-black shadow-[0_18px_50px_rgba(0,0,0,0.06)] hover:shadow-[0_30px_80px_rgba(0,0,0,0.14)] transition-all duration-500 text-left block cursor-pointer">
     {/* Background image */}
     <img
-      src={report.image}
+      src={report.image || DEFAULT_REPORT_IMAGE}
+              onError={handleReportImageError}
       alt={report.title}
       className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-1000"
     />

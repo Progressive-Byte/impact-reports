@@ -4,6 +4,7 @@ import SafeIcon from '../../../common/SafeIcon';
 import CollapsibleSection from '../../../common/CollapsibleSection';
 import { fetchReport } from '../../../services/publicApi';
 import { cleanCountryName } from '../../../utils/location';
+import { DEFAULT_REPORT_IMAGE } from '../../../utils/reportImage';
 import MediaLightbox from './components/MediaLightbox';
 import StatTile from './components/StatTile';
 import DeliverableRow from './components/DeliverableRow';
@@ -18,7 +19,7 @@ import FieldDocumentation from './components/FieldDocumentation';
 import LocationsSection from './components/LocationsSection';
 import ReportCTAFooter from './components/ReportCTAFooter';
 
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1557682250-33bd709cbe85?auto=format&fit=crop&w=1200&q=80';
+const FALLBACK_IMAGE = DEFAULT_REPORT_IMAGE;
 
 const ReportDetail = () => {
   const { slug }   = useParams();

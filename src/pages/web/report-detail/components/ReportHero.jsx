@@ -1,18 +1,27 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import SafeIcon from '../../../../common/SafeIcon';
+import { DEFAULT_REPORT_IMAGE as FALLBACK_IMAGE } from '../../../../utils/reportImage';
 
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1557682250-33bd709cbe85?auto=format&fit=crop&w=1200&q=80';
+// Strip HTML to plain text but keep paragraph / line breaks.
+const htmlToText = (html = '') =>
+  html
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|h[1-6])>/gi, '\n\n')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 
 const ReportHero = ({ report, onImageError, hiddenFields }) => {
   const isHidden = (key) => hiddenFields?.has ? hiddenFields.has(key) : (hiddenFields || []).includes(key);
 
   const heroSummary = isHidden('shortSubtitle')
     ? ''
-    : report.shortSubtitle?.trim() || (() => {
-        const bg = (report.projectBackground || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-        return bg.length > 200 ? bg.slice(0, 200).trimEnd() + '…' : bg;
-      })();
+    : report.shortSubtitle?.trim() || htmlToText(report.projectBackground);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
@@ -48,11 +57,11 @@ const ReportHero = ({ report, onImageError, hiddenFields }) => {
               <SafeIcon icon="FiCheck" className="text-[10px]" /> Verified
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.05] max-w-4xl text-left">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[1.05] max-w-4xl text-left break-words">
             {report.title}
           </h1>
           {heroSummary && (
-            <p className="mt-4 text-sm sm:text-base md:text-lg text-white/80 max-w-3xl leading-relaxed text-left">
+            <p className="mt-4 text-sm sm:text-base md:text-lg text-white/80 max-w-3xl leading-relaxed text-left whitespace-pre-line break-words">
               {heroSummary}
             </p>
           )}

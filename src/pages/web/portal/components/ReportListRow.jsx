@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FiMapPin, FiArrowRight } from 'react-icons/fi';
+import { DEFAULT_REPORT_IMAGE, handleReportImageError } from '../../../../utils/reportImage';
 
 const ArrowBtn = ({ to }) => (
   <Link
@@ -23,7 +24,8 @@ const ReportListRow = ({ report }) => {
         <div className="p-4 pb-3">
           <Link to={destination} className="block w-full h-52 rounded-2xl overflow-hidden">
             <img
-              src={report.image}
+              src={report.image || DEFAULT_REPORT_IMAGE}
+              onError={handleReportImageError}
               alt={report.title}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
@@ -68,7 +70,8 @@ const ReportListRow = ({ report }) => {
         {/* Image — stretches to full card height, all corners rounded */}
         <Link to={destination} className="block w-40 rounded-2xl overflow-hidden flex-shrink-0">
           <img
-            src={report.image}
+            src={report.image || DEFAULT_REPORT_IMAGE}
+              onError={handleReportImageError}
             alt={report.title}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />
