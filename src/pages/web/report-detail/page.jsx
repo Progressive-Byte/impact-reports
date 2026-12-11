@@ -84,7 +84,6 @@ const ReportDetail = () => {
   const fieldReports = useMemo(() => {
     if (!report) return [];
     const items = [];
-    if (report.videoUrl && !isHidden('videoUrl')) items.push({ type: 'video', url: report.videoUrl });
     if (!isHidden('images')) {
       (report.images || []).forEach((img) => items.push({ type: 'image', url: img.url }));
     }
