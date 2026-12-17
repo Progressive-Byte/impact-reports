@@ -18,7 +18,7 @@ const ImpactRing = ({ breakdown }) => {
   let offset = 0;
 
   return (
-    <div className="p-6 sm:flex sm:items-center sm:gap-10 sm:p-8">
+    <div className="p-6 sm:flex sm:items-center sm:gap-10 sm:p-8 lg:justify-center lg:gap-16">
       <svg viewBox="0 0 200 200" className="block w-[200px] h-[200px] mx-auto sm:mx-0 flex-shrink-0" aria-hidden="true">
         {parts.map((part, i) => {
           const length = part.share * CIRCUMFERENCE;
@@ -43,7 +43,7 @@ const ImpactRing = ({ breakdown }) => {
         <text x="100" y="121" textAnchor="middle" fontSize="12.5" fill="#6B7280">{caption}</text>
       </svg>
 
-      <ul className="mt-5 sm:mt-0 flex-1 min-w-0 divide-y divide-gray-100">
+      <ul className="mt-5 sm:mt-0 flex-1 min-w-0 lg:max-w-xl divide-y divide-gray-100">
         {parts.map((part, i) => (
           <li key={i} className="flex items-center gap-2.5 py-3">
             <span className="w-3 h-3 rounded flex-shrink-0" style={{ backgroundColor: COLORS[i] }} />
