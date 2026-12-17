@@ -102,10 +102,10 @@ const ReportCTAFooter = ({
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left — copy */}
-        <div className="lg:col-span-8 flex items-start gap-4">
+        <div className="lg:col-span-8 lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-x-4">
           <motion.div
             animate={{
-              scale: [1, 1.22, 1, 1.12, 1],
+              scale: [1, 1.08, 1, 1.04, 1],
               boxShadow: [
                 '0 4px 14px rgba(229,35,33,0.30)',
                 '0 8px 28px rgba(229,35,33,0.65)',
@@ -125,12 +125,10 @@ const ReportCTAFooter = ({
           >
             <SafeIcon icon="FiHeart" className="text-2xl" />
           </motion.div>
-          <div>
-            <h3 className="mt-1 text-2xl sm:text-3xl font-black text-[#0B0D0F] tracking-tight">{ctaTitle}</h3>
-            <p className="mt-3 text-gray-600 text-sm sm:text-base leading-relaxed max-w-2xl">
-              {ctaDescription}
-            </p>
-          </div>
+          <h3 className="mt-1 lg:mt-0 text-2xl sm:text-3xl font-black text-[#0B0D0F] tracking-tight">{ctaTitle}</h3>
+          <p className="mt-3 lg:col-start-2 text-gray-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+            {ctaDescription}
+          </p>
         </div>
 
         {/* Right — actions */}
