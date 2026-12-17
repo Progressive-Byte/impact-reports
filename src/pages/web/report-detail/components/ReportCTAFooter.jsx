@@ -121,7 +121,7 @@ const ReportCTAFooter = ({
               ease: 'easeInOut',
               times: [0, 0.14, 0.28, 0.42, 0.70],
             }}
-            className="w-12 h-12 rounded-2xl bg-[#E52321] text-white flex items-center justify-center flex-shrink-0"
+            className="hidden lg:flex w-12 h-12 rounded-2xl bg-[#E52321] text-white items-center justify-center flex-shrink-0"
           >
             <SafeIcon icon="FiHeart" className="text-2xl" />
           </motion.div>
