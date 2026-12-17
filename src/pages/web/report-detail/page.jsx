@@ -4,9 +4,10 @@ import SafeIcon from '../../../common/SafeIcon';
 import CollapsibleSection from '../../../common/CollapsibleSection';
 import { fetchReport } from '../../../services/publicApi';
 import { cleanCountryName } from '../../../utils/location';
+import { getImpactBreakdown } from '../../../utils/impactBreakdown';
 import { DEFAULT_REPORT_IMAGE } from '../../../utils/reportImage';
 import MediaLightbox from './components/MediaLightbox';
-import StatTile from './components/StatTile';
+import ImpactStats from './components/ImpactStats';
 import DeliverableRow from './components/DeliverableRow';
 import TimelineItem from './components/TimelineItem';
 import ProjectBrief from './components/ProjectBrief';
@@ -139,12 +140,9 @@ const ReportDetail = () => {
             !isHidden('countries')     && { title: 'COUNTRIES REACHED', value: (report.countries?.length || 0).toLocaleString(), icon: 'FiGlobe'  },
             { title: 'ACTIVE LOCATIONS', value: activeLocations, icon: 'FiMapPin' },
           ].filter(Boolean);
-          const cols = tiles.length === 1 ? 'md:grid-cols-1' : tiles.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3';
           return (
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-10">
-              <div className={`bg-white rounded-[2rem] border border-gray-100 shadow-[0_18px_50px_rgba(0,0,0,0.05)] overflow-hidden grid grid-cols-1 ${cols} divide-y md:divide-y-0 md:divide-x divide-gray-100`}>
-                {tiles.map(t => <StatTile key={t.title} title={t.title} value={t.value} icon={t.icon} />)}
-              </div>
+              <ImpactStats key={report.slug} tiles={tiles} breakdown={getImpactBreakdown(report, isHidden)} />
             </div>
           );
         })()}
