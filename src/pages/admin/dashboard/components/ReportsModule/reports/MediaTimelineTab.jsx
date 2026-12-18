@@ -87,7 +87,7 @@ const MediaTimelineTab = ({ form, update, fieldErrors = {}, hiddenFields = [], o
           {form.images.map((img, idx) => {
             const isThumbnail = img.url.trim() && img.url === form.thumbnail;
             return (
-              <div key={img.id} className={`flex items-center gap-3 rounded-xl transition-colors ${isThumbnail ? 'bg-amber-50 ring-1 ring-amber-300 px-2 -mx-2' : ''}`}>
+              <div key={img.id} className={`flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 rounded-xl transition-colors ${isThumbnail ? 'bg-amber-50 ring-1 ring-amber-300 px-2 py-2 sm:py-0 -mx-2' : ''}`}>
                 {/* Image preview */}
                 <div className="w-10 h-10 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center flex-shrink-0 overflow-hidden">
                   {img.url.trim() ? (
@@ -102,9 +102,11 @@ const MediaTimelineTab = ({ form, update, fieldErrors = {}, hiddenFields = [], o
                   placeholder={`Image ${idx + 1} URL (paste or upload →)`}
                   value={img.url}
                   onChange={e => updateImage(img.id, e.target.value)}
-                  className="flex-1"
+                  className="flex-1 min-w-[calc(100%-3.25rem)] sm:min-w-0"
                 />
 
+                {/* Row buttons — wrap to their own line on small screens */}
+                <div className="flex items-center gap-3 ml-auto">
                 {/* Set as thumbnail */}
                 <button
                   type="button"
@@ -145,6 +147,7 @@ const MediaTimelineTab = ({ form, update, fieldErrors = {}, hiddenFields = [], o
                 >
                   <SafeIcon icon="FiTrash2" className="text-sm" />
                 </button>
+                </div>
               </div>
             );
           })}

@@ -76,7 +76,7 @@ const WizardShell = ({
               ? `Step ${step} of ${TOTAL_STEPS} · read-only view`
               : `Step ${step} of ${TOTAL_STEPS} · saved on Next`}
         </p>
-        <div className="flex items-center gap-3 [&>button]:flex-1 sm:[&>button]:flex-none [&>button]:justify-center">
+        <div className="flex items-center gap-3 [&>button]:flex-1 sm:[&>button]:flex-none [&>button]:justify-center [&>button]:whitespace-nowrap">
           <button
             onClick={onBack}
             disabled={saving}
