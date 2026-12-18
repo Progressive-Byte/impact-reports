@@ -23,20 +23,26 @@ const DeliverableRow = ({ item }) => {
   const count = item.count?.toLocaleString();
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-gray-50/60 border border-gray-100 hover:border-[#E52321]/20 hover:bg-white transition-all">
-      <div className="flex items-start min-w-0 gap-3 sm:gap-4 flex-1">
-        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white border border-gray-100 flex items-center justify-center flex-shrink-0">
-          <SafeIcon icon={item.icon || 'FiBox'} className="text-[#E52321] text-lg sm:text-xl" />
+    <div className="flex items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-gray-50/60 border border-gray-100 hover:border-[#E52321]/20 hover:bg-white transition-all">
+      <div className="flex items-start min-w-0 gap-4 flex-1">
+        {/* Icon is desktop-only; on mobile/tablet the text uses the full card width. */}
+        <div className="hidden lg:flex w-12 h-12 rounded-2xl bg-white border border-gray-100 items-center justify-center flex-shrink-0">
+          <SafeIcon icon={item.icon || 'FiBox'} className="text-[#E52321] text-xl" />
         </div>
-        <div className="min-w-0 flex-1 pt-0.5 sm:pt-1">
-          <p className="text-sm sm:text-base font-black text-[#0B0D0F] leading-snug break-words">
-            {item.name || item.label}
-          </p>
+        <div className="min-w-0 flex-1 lg:pt-1">
+          <div className="flex items-start justify-between gap-4 lg:block">
+            <p className="min-w-0 text-base font-black text-[#0B0D0F] leading-6 break-words">
+              {item.name || item.label}
+            </p>
+            {count && (
+              <p className="lg:hidden flex-shrink-0 text-[22px] font-black text-[#0B0D0F] leading-6">{count}</p>
+            )}
+          </div>
           {item.description && (
             <>
               <p
                 ref={descRef}
-                className={`mt-1 text-xs text-gray-500 font-medium leading-relaxed break-words whitespace-pre-line ${expanded ? '' : CLAMP_CLASS}`}
+                className={`mt-2 text-sm text-gray-600 leading-relaxed lg:mt-1 lg:text-xs lg:text-gray-500 lg:font-medium lg:leading-relaxed break-words whitespace-pre-line ${expanded ? '' : CLAMP_CLASS}`}
               >
                 {item.description}
               </p>
@@ -56,10 +62,10 @@ const DeliverableRow = ({ item }) => {
         </div>
       </div>
 
-      {/* Mobile: full-width footer row under the text. sm+: right-hand column. */}
-      <div className="flex items-center justify-between sm:block sm:text-right flex-shrink-0 border-t border-gray-100 pt-3 sm:border-0 sm:pt-0 sm:pl-2">
+      {/* Desktop only: right-hand column. Mobile/tablet show the count beside the title. */}
+      <div className="hidden lg:block text-right flex-shrink-0 pl-2">
         <p className="text-[10px] text-gray-400 font-black uppercase tracking-wider">Verified Volume</p>
-        <p className="sm:mt-1 text-lg sm:text-xl font-black text-[#0B0D0F]">{count}</p>
+        <p className="mt-1 text-xl font-black text-[#0B0D0F]">{count}</p>
       </div>
     </div>
   );
