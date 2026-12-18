@@ -222,10 +222,10 @@ const GpsPickerModal = ({
               </div>
             )}
 
-            {/* Coordinate row */}
-            <div className="flex items-center gap-3">
-              <SafeIcon icon="FiNavigation" className="text-gray-400 text-sm flex-shrink-0" />
-              <div className="flex items-center gap-2 flex-1">
+            {/* Coordinate row — buttons drop below the inputs on small screens */}
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
+              <SafeIcon icon="FiNavigation" className="hidden sm:block text-gray-400 text-sm flex-shrink-0" />
+              <div className="flex items-center gap-2 flex-1 min-w-full sm:min-w-0">
                 <div className="flex-1">
                   <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Latitude</p>
                   <input
@@ -247,7 +247,7 @@ const GpsPickerModal = ({
                   />
                 </div>
               </div>
-              <div className="flex items-end gap-2 self-end">
+              <div className="flex items-end gap-2 self-end w-full sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none [&>button]:justify-center [&>button]:whitespace-nowrap">
                 <button
                   onClick={onClose}
                   className="px-4 py-2 border border-gray-200 rounded-xl text-xs font-bold text-gray-600 hover:bg-gray-50 transition-colors"
