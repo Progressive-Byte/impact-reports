@@ -20,7 +20,7 @@ const GeneralTab = ({ form, update, adminOptions = [], allAdminOptions = [], reg
       />
 
       {/* Row 2: Project Name | Program Lead */}
-      <div className="grid grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <Input
           label="Project Name" required
           placeholder="e.g. Winter Relief Alpha"
@@ -40,7 +40,7 @@ const GeneralTab = ({ form, update, adminOptions = [], allAdminOptions = [], reg
       </div>
 
       {/* Row 2b: Implementing Partner | Partner Organization(s) */}
-      <div className="grid grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <Input
           label="Implementing Partner" required
           placeholder="Partner organization name"
@@ -70,7 +70,7 @@ const GeneralTab = ({ form, update, adminOptions = [], allAdminOptions = [], reg
       />
 
       {/* Row 3: Assigned To | Approval Reviewer */}
-      <div className={`grid gap-5 ${isSuperAdmin ? 'grid-cols-2' : 'grid-cols-1'}`}>
+      <div className={`grid gap-5 ${isSuperAdmin ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
         <MultiSelect
           label="Assigned To" required
           value={form.assignedTo}
@@ -102,7 +102,7 @@ const GeneralTab = ({ form, update, adminOptions = [], allAdminOptions = [], reg
       />
 
       {/* Row 5: Region | Sector */}
-      <div className="grid grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <CustomSelect
           label="Region" required
           value={form.region}
@@ -124,7 +124,7 @@ const GeneralTab = ({ form, update, adminOptions = [], allAdminOptions = [], reg
       </div>
 
       {/* Row 6: Lives Impacted | Cost */}
-      <div className="grid grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <Input
           label="Lives Impacted" required
           type="number"

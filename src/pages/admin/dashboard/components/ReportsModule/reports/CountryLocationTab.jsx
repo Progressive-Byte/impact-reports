@@ -232,7 +232,7 @@ const CountryLocationTab = ({ form, update, fieldErrors = {}, hiddenFields = [],
           </p>
           <FieldToggle fieldKey="donationUrl" hiddenFields={hiddenFields} onToggle={onToggle} />
         </div>
-        <div className="grid grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <Input
             label="Section Title"
             placeholder="e.g. Support This Mission"

@@ -130,7 +130,7 @@ const ReportingPeriodField = ({
       )}
 
       {state.type === 'range' && (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="grid grid-cols-[auto_1fr] gap-2">
             <CustomSelect
               value={state.startMonth}
