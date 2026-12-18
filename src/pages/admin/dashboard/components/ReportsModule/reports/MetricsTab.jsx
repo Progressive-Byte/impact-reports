@@ -49,7 +49,7 @@ const MetricsTab = ({ form, update, fieldErrors = {}, hiddenFields = [], onToggl
 
         <div className="space-y-3">
           {form.demographics.map((d) => (
-            <div key={d.id} className="bg-gray-50 border border-gray-100 rounded-xl p-4 flex items-center gap-3">
+            <div key={d.id} className="bg-gray-50 border border-gray-100 rounded-xl p-3 sm:p-4 flex items-center gap-2 sm:gap-3">
               <IconPicker
                 value={d.icon}
                 onChange={val => updateDemographic(d.id, 'icon', val)}
@@ -58,7 +58,7 @@ const MetricsTab = ({ form, update, fieldErrors = {}, hiddenFields = [], onToggl
                 placeholder="Category (e.g. Pregnant Women)"
                 value={d.label}
                 onChange={e => updateDemographic(d.id, 'label', e.target.value)}
-                className="flex-1"
+                className="flex-1 min-w-0"
               />
               <Input
                 type="number"
@@ -68,7 +68,7 @@ const MetricsTab = ({ form, update, fieldErrors = {}, hiddenFields = [], onToggl
                 value={d.percentage}
                 onChange={e => updateDemographic(d.id, 'percentage', e.target.value)}
                 error={overLimit ? ' ' : undefined}
-                className="w-32"
+                className="w-24 sm:w-32 flex-shrink-0"
               />
               <button
                 onClick={() => removeDemographic(d.id)}
@@ -120,8 +120,8 @@ const MetricsTab = ({ form, update, fieldErrors = {}, hiddenFields = [], onToggl
 
         <div className="space-y-3">
           {form.deliverables.map((d) => (
-            <div key={d.id} className="bg-gray-50 border border-gray-100 rounded-xl p-4 space-y-3">
-              <div className="flex items-center gap-3">
+            <div key={d.id} className="bg-gray-50 border border-gray-100 rounded-xl p-3 sm:p-4 space-y-3">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <IconPicker
                   value={d.icon}
                   onChange={val => updateDeliverable(d.id, 'icon', val)}
@@ -130,14 +130,14 @@ const MetricsTab = ({ form, update, fieldErrors = {}, hiddenFields = [], onToggl
                   placeholder="Metric Label (e.g. Solar Wells)"
                   value={d.label}
                   onChange={e => updateDeliverable(d.id, 'label', e.target.value)}
-                  className="flex-1"
+                  className="flex-1 min-w-0"
                 />
                 <Input
                   type="number"
                   placeholder="Count"
                   value={d.count}
                   onChange={e => updateDeliverable(d.id, 'count', e.target.value)}
-                  className="w-28"
+                  className="w-20 sm:w-28 flex-shrink-0"
                 />
                 <button
                   onClick={() => removeDeliverable(d.id)}
