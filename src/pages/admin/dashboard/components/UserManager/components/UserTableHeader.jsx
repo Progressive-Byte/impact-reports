@@ -2,7 +2,7 @@ import Checkbox from '../../../common/Checkbox';
 
 // Keep in sync with UserRow and UserSkeletonRow
 // cols: checkbox | email/user | department | role | status | last-login | actions
-const ROW_GRID = 'grid-cols-[20px_minmax(10rem,2fr)_minmax(7rem,1fr)_11rem_7rem_minmax(9rem,1fr)_15rem] items-center gap-4 px-6';
+const ROW_GRID = 'grid-cols-[20px_minmax(8rem,2fr)_minmax(5rem,1fr)_8.5rem_5.5rem_minmax(7rem,1fr)_14rem] items-center gap-3 px-6';
 
 const COLS = [
   'Email / User',
@@ -14,7 +14,7 @@ const COLS = [
 ];
 
 const UserTableHeader = ({ allSelected, onToggleAll }) => (
-  <div className={`hidden md:grid ${ROW_GRID} py-3 border-b border-gray-100`}>
+  <div className={`hidden xl:grid ${ROW_GRID} py-3 border-b border-gray-100`}>
     <div>
       <Checkbox checked={allSelected} onChange={onToggleAll} />
     </div>

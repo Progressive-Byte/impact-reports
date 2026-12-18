@@ -1,18 +1,18 @@
 import Skeleton from '../../../common/Skeleton';
 
 // cols: checkbox | email/user | department | role | status | last-login | actions
-const ROW_GRID = 'grid-cols-[20px_minmax(10rem,2fr)_minmax(7rem,1fr)_11rem_7rem_minmax(9rem,1fr)_15rem] items-center gap-4 px-6';
+const ROW_GRID = 'grid-cols-[20px_minmax(8rem,2fr)_minmax(5rem,1fr)_8.5rem_5.5rem_minmax(7rem,1fr)_14rem] items-center gap-3 px-6';
 
 const UserSkeletonRow = () => (
   <>
-  <div className="md:hidden px-4 py-4 flex items-center gap-3 animate-pulse">
+  <div className="xl:hidden px-4 sm:px-6 py-4 flex items-center gap-3 animate-pulse">
     <Skeleton className="w-8 h-8 rounded-full flex-shrink-0" />
     <div className="space-y-1.5 flex-1">
       <Skeleton className="h-3 w-3/4" />
       <Skeleton className="h-2.5 w-1/3" />
     </div>
   </div>
-  <div className={`hidden md:grid ${ROW_GRID} py-4 animate-pulse`}>
+  <div className={`hidden xl:grid ${ROW_GRID} py-4 animate-pulse`}>
     <div><Skeleton className="w-4 h-4" /></div>
     <div className="min-w-0 flex items-center gap-3">
       <Skeleton className="w-8 h-8 rounded-full flex-shrink-0" />

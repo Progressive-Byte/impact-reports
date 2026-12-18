@@ -9,7 +9,7 @@ import StatusBadge from './StatusBadge';
 import { ROLE_OPTIONS, avatarColor, getInitials, formatLogin } from './userUtils';
 
 // cols: checkbox | email/user | department | role | status | last-login | actions
-const ROW_GRID = 'grid-cols-[20px_minmax(10rem,2fr)_minmax(7rem,1fr)_11rem_7rem_minmax(9rem,1fr)_15rem] items-center gap-4 px-6';
+const ROW_GRID = 'grid-cols-[20px_minmax(8rem,2fr)_minmax(5rem,1fr)_8.5rem_5.5rem_minmax(7rem,1fr)_14rem] items-center gap-3 px-6';
 
 const UserRow = ({ user, isSelected, onToggleSelect, onUpdate, onDelete, onEdit }) => {
   const { admin: currentAdmin } = useAdminAuth();
@@ -133,8 +133,8 @@ const UserRow = ({ user, isSelected, onToggleSelect, onUpdate, onDelete, onEdit 
 
   return (
     <>
-    {/* Mobile card (< md) */}
-    <div className={`md:hidden px-4 py-4 space-y-3 transition-colors ${rowBg}`}>
+    {/* Card layout (< xl) — the full table only fits from 1280px up */}
+    <div className={`xl:hidden px-4 sm:px-6 py-4 space-y-3 transition-colors ${rowBg}`}>
       <div className="flex items-start gap-3">
         <div className="pt-2">
           <Checkbox checked={isSelected} onChange={isSelf ? undefined : onToggleSelect} disabled={isSelf} />
@@ -164,8 +164,8 @@ const UserRow = ({ user, isSelected, onToggleSelect, onUpdate, onDelete, onEdit 
       </div>
     </div>
 
-    {/* Table row (md+) */}
-    <div className={`hidden md:grid ${ROW_GRID} py-4 transition-colors ${rowBg}`}>
+    {/* Table row (xl+) */}
+    <div className={`hidden xl:grid ${ROW_GRID} py-4 transition-colors ${rowBg}`}>
       {/* Checkbox */}
       <div className="flex items-center">
         <Checkbox checked={isSelected} onChange={isSelf ? undefined : onToggleSelect} disabled={isSelf} />
