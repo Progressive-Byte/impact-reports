@@ -132,8 +132,8 @@ const UserManager = () => {
         <BulkActionBar selectedCount={selectedCount} />
 
         {/* Table — horizontal scroll on small screens */}
-        <div className="overflow-x-auto lg:overflow-x-visible">
-          <div className="min-w-[860px] lg:min-w-0">
+        <div className="md:overflow-x-auto lg:overflow-x-visible">
+          <div className="md:min-w-[860px] lg:min-w-0">
             <UserTableHeader allSelected={allSelected} onToggleAll={toggleAll} />
 
             {/* Rows */}

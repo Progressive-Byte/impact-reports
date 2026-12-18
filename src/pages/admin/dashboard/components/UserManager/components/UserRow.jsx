@@ -9,7 +9,7 @@ import StatusBadge from './StatusBadge';
 import { ROLE_OPTIONS, avatarColor, getInitials, formatLogin } from './userUtils';
 
 // cols: checkbox | email/user | department | role | status | last-login | actions
-const ROW_GRID = 'grid grid-cols-[20px_minmax(10rem,2fr)_minmax(7rem,1fr)_11rem_7rem_minmax(9rem,1fr)_15rem] items-center gap-4 px-6';
+const ROW_GRID = 'grid-cols-[20px_minmax(10rem,2fr)_minmax(7rem,1fr)_11rem_7rem_minmax(9rem,1fr)_15rem] items-center gap-4 px-6';
 
 const UserRow = ({ user, isSelected, onToggleSelect, onUpdate, onDelete, onEdit }) => {
   const { admin: currentAdmin } = useAdminAuth();
@@ -74,10 +74,98 @@ const UserRow = ({ user, isSelected, onToggleSelect, onUpdate, onDelete, onEdit 
     }
   };
 
+  const actions = (
+    <div className="flex items-center gap-1 flex-wrap">
+      {isSelf ? (
+        <span className="text-[11px] text-gray-300 italic px-2">own account</span>
+      ) : confirmRevoke ? (
+        <div className="flex items-center gap-1.5">
+          <span className="text-[10px] text-gray-400 mr-1">
+            {user.isActive ? 'Suspend?' : 'Delete?'}
+          </span>
+          <button
+            onClick={user.isActive ? handleToggle : handleDelete}
+            disabled={loadingToggle || loadingDelete}
+            className="text-[10px] font-black text-[#E52321] bg-red-50 border border-red-200 px-3 py-1.5 rounded-xl hover:bg-red-100 disabled:opacity-50 transition-colors flex items-center gap-1"
+          >
+            {(loadingToggle || loadingDelete) && (
+              <div className="w-3 h-3 border-2 border-[#E52321] border-t-transparent rounded-full animate-spin" />
+            )}
+            Confirm
+          </button>
+          <button
+            onClick={() => setConfirm(false)}
+            className="text-[10px] font-black text-gray-400 bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-xl hover:bg-gray-100 transition-colors"
+          >
+            Cancel
+          </button>
+        </div>
+      ) : (
+        <>
+          <button
+            onClick={() => onEdit?.(user)}
+            className="px-3 py-1.5 text-xs font-bold text-gray-500 hover:text-[#0B0D0F] transition-colors"
+          >
+            Edit
+          </button>
+          <button
+            onClick={() => setConfirm(true)}
+            className="px-3 py-1.5 text-xs font-bold text-gray-500 hover:text-[#E52321] transition-colors"
+          >
+            {user.isActive ? 'Suspend' : 'Delete'}
+          </button>
+          <button
+            onClick={handleToggle}
+            disabled={loadingToggle}
+            className="px-4 py-1.5 bg-[#0B0D0F] hover:bg-[#1a1d20] disabled:opacity-50 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5"
+          >
+            {loadingToggle && (
+              <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
+            )}
+            {user.isActive ? 'Deactivate' : 'Activate'}
+          </button>
+        </>
+      )}
+    </div>
+  );
+
+  const rowBg = isSelected ? 'bg-red-50' : isSelf ? 'bg-blue-50/30' : 'hover:bg-gray-50/60';
+
   return (
-    <div className={`${ROW_GRID} py-4 transition-colors ${
-      isSelected ? 'bg-red-50' : isSelf ? 'bg-blue-50/30' : 'hover:bg-gray-50/60'
-    }`}>
+    <>
+    {/* Mobile card (< md) */}
+    <div className={`md:hidden px-4 py-4 space-y-3 transition-colors ${rowBg}`}>
+      <div className="flex items-start gap-3">
+        <div className="pt-2">
+          <Checkbox checked={isSelected} onChange={isSelf ? undefined : onToggleSelect} disabled={isSelf} />
+        </div>
+        <div className={`w-8 h-8 rounded-full ${color} flex items-center justify-center flex-shrink-0`}>
+          <span className="text-white text-[11px] font-black">{initials}</span>
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <p className="text-sm font-semibold text-[#0B0D0F] truncate">{user.email}</p>
+            {isSelf && (
+              <span className="text-[10px] font-black bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full flex-shrink-0">You</span>
+            )}
+          </div>
+          <p className="text-xs text-gray-400 truncate">
+            {user.username}{user.department ? ` · ${user.department}` : ''}
+          </p>
+          <p className="text-[11px] text-gray-400 tabular-nums mt-0.5">Last login: {formatLogin(user.lastLogin)}</p>
+        </div>
+        <StatusBadge isActive={user.isActive} />
+      </div>
+      <div className="flex items-center gap-2 flex-wrap pl-[60px]">
+        <div className={`w-36 ${loadingRole || isSelf ? 'opacity-50 pointer-events-none' : ''}`}>
+          <CustomSelect value={role} onChange={handleRoleChange} options={ROLE_OPTIONS} />
+        </div>
+        {actions}
+      </div>
+    </div>
+
+    {/* Table row (md+) */}
+    <div className={`hidden md:grid ${ROW_GRID} py-4 transition-colors ${rowBg}`}>
       {/* Checkbox */}
       <div className="flex items-center">
         <Checkbox checked={isSelected} onChange={isSelf ? undefined : onToggleSelect} disabled={isSelf} />
@@ -124,59 +212,9 @@ const UserRow = ({ user, isSelected, onToggleSelect, onUpdate, onDelete, onEdit 
       </div>
 
       {/* Actions */}
-      <div className="flex items-center gap-1">
-        {isSelf ? (
-          <span className="text-[11px] text-gray-300 italic px-2">own account</span>
-        ) : confirmRevoke ? (
-          <div className="flex items-center gap-1.5">
-            <span className="text-[10px] text-gray-400 mr-1">
-              {user.isActive ? 'Suspend?' : 'Delete?'}
-            </span>
-            <button
-              onClick={user.isActive ? handleToggle : handleDelete}
-              disabled={loadingToggle || loadingDelete}
-              className="text-[10px] font-black text-[#E52321] bg-red-50 border border-red-200 px-3 py-1.5 rounded-xl hover:bg-red-100 disabled:opacity-50 transition-colors flex items-center gap-1"
-            >
-              {(loadingToggle || loadingDelete) && (
-                <div className="w-3 h-3 border-2 border-[#E52321] border-t-transparent rounded-full animate-spin" />
-              )}
-              Confirm
-            </button>
-            <button
-              onClick={() => setConfirm(false)}
-              className="text-[10px] font-black text-gray-400 bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-xl hover:bg-gray-100 transition-colors"
-            >
-              Cancel
-            </button>
-          </div>
-        ) : (
-          <>
-            <button
-              onClick={() => onEdit?.(user)}
-              className="px-3 py-1.5 text-xs font-bold text-gray-500 hover:text-[#0B0D0F] transition-colors"
-            >
-              Edit
-            </button>
-            <button
-              onClick={() => setConfirm(true)}
-              className="px-3 py-1.5 text-xs font-bold text-gray-500 hover:text-[#E52321] transition-colors"
-            >
-              {user.isActive ? 'Suspend' : 'Delete'}
-            </button>
-            <button
-              onClick={handleToggle}
-              disabled={loadingToggle}
-              className="px-4 py-1.5 bg-[#0B0D0F] hover:bg-[#1a1d20] disabled:opacity-50 text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5"
-            >
-              {loadingToggle && (
-                <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              )}
-              {user.isActive ? 'Deactivate' : 'Activate'}
-            </button>
-          </>
-        )}
-      </div>
+      {actions}
     </div>
+    </>
   );
 };
 
