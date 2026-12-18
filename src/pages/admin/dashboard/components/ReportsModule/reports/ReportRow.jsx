@@ -113,8 +113,8 @@ const ReportRow = ({
 
   return (
     <>
-    {/* Mobile card (< md) */}
-    <div className={`md:hidden flex items-start gap-3 px-4 py-4 transition-colors ${rowBg}`}>
+    {/* Card layout (< lg) */}
+    <div className={`lg:hidden flex items-start gap-3 px-4 sm:px-6 py-4 transition-colors ${rowBg}`}>
       {isSuperAdmin && (
         <div className="pt-0.5">
           <Checkbox checked={isSelected} onChange={() => onToggleOne?.(entry._id)} />
@@ -153,9 +153,9 @@ const ReportRow = ({
       </div>
     </div>
 
-    {/* Table row (md+) */}
+    {/* Table row (lg+) */}
     <div
-      className={`hidden md:grid ${ROW_GRID} py-4 transition-colors ${rowBg}`}
+      className={`hidden lg:grid ${ROW_GRID} py-4 transition-colors ${rowBg}`}
     >
       {/* Checkbox */}
       {isSuperAdmin

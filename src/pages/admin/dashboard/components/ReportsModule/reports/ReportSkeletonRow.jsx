@@ -4,12 +4,12 @@ const ROW_GRID = 'grid-cols-[20px_1.5fr_1fr_1fr_1fr_1.2fr_1fr_1fr_1fr_auto] gap-
 
 const ReportSkeletonRow = () => (
   <>
-  <div className="md:hidden px-4 py-4 space-y-2 animate-pulse">
+  <div className="lg:hidden px-4 sm:px-6 py-4 space-y-2 animate-pulse">
     <Skeleton className="h-4 w-3/4" />
     <Skeleton className="h-3 w-1/2" />
     <Skeleton className="h-3 w-1/3" />
   </div>
-  <div className={`hidden md:grid ${ROW_GRID} py-4 animate-pulse`}>
+  <div className={`hidden lg:grid ${ROW_GRID} py-4 animate-pulse`}>
     <Skeleton className="h-4 w-4 rounded" />
     <Skeleton className="h-4 w-3/4" />
     <Skeleton className="h-4 w-16" />
