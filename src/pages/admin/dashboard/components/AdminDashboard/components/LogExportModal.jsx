@@ -89,12 +89,12 @@ const LogExportModal = ({ scope, dateFrom, dateTo, previewLogs = [], onClose }) 
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[200] flex items-center justify-center px-4">
+      <div className="fixed inset-0 z-[200] flex items-start justify-center overflow-y-auto px-4 py-4">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onClick={onClose}
-          className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm"
         />
 
         {/* Modal */}
@@ -103,7 +103,7 @@ const LogExportModal = ({ scope, dateFrom, dateTo, previewLogs = [], onClose }) 
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 8 }}
           transition={{ duration: 0.15 }}
-          className="relative z-10 bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden"
+          className="relative z-10 my-auto bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden"
           onClick={e => e.stopPropagation()}
         >
           {/* Header */}

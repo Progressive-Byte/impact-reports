@@ -76,7 +76,7 @@ const EditUserModal = ({ user, open, onClose, onUpdated }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/20 backdrop-blur-sm p-4"
           onClick={handleClose}
         >
           <motion.div
@@ -84,7 +84,7 @@ const EditUserModal = ({ user, open, onClose, onUpdated }) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl"
+            className="my-auto bg-white rounded-2xl p-6 sm:p-8 w-full max-w-md shadow-2xl"
             onClick={e => e.stopPropagation()}
           >
             {/* Header */}
