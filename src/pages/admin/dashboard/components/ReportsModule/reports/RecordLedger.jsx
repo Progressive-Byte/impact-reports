@@ -108,9 +108,9 @@ const RecordLedger = ({
         />
       )}
 
-      {/* Table — horizontal scroll below lg */}
-      <div className="overflow-x-auto lg:overflow-x-visible">
-        <div className="min-w-[860px] lg:min-w-0">
+      {/* Cards below md; table with horizontal scroll from md to lg */}
+      <div className="md:overflow-x-auto lg:overflow-x-visible">
+        <div className="md:min-w-[860px] lg:min-w-0">
           <TableHead allSelected={allSelected} onToggleAll={onToggleAll} />
 
           <div className="divide-y divide-gray-100">

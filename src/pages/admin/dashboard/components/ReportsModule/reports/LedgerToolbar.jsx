@@ -54,10 +54,10 @@ const LedgerToolbar = ({
         </div>
 
         {/* Right: search + sort + refresh */}
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
 
           {/* Search */}
-          <div className="relative">
+          <div className="relative flex-1 min-w-0 sm:flex-none">
             <SafeIcon
               icon={isDebouncing ? 'FiLoader' : 'FiSearch'}
               className={`absolute left-3 top-1/2 -translate-y-1/2 text-sm ${
@@ -70,7 +70,7 @@ const LedgerToolbar = ({
               value={inputSearch}
               onChange={e => setInputSearch(e.target.value)}
               autoComplete="off"
-              className="border border-gray-200 rounded-xl pl-9 pr-4 py-2 text-sm placeholder:text-gray-300 focus:outline-none focus:border-[#E52321] bg-white w-40 sm:w-52 transition-colors"
+              className="border border-gray-200 rounded-xl pl-9 pr-4 py-2 text-sm placeholder:text-gray-300 focus:outline-none focus:border-[#E52321] bg-white w-full sm:w-52 transition-colors"
             />
             {urlSearch && !isDebouncing && (
               <button
