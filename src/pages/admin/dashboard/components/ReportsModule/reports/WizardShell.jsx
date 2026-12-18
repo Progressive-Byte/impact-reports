@@ -15,13 +15,13 @@ const WizardShell = ({
     <div className="bg-white border border-gray-200 rounded-3xl shadow-sm">
 
       {/* Step indicator */}
-      <div className="px-8 pt-7 pb-6 border-b border-gray-100">
+      <div className="px-4 sm:px-8 pt-5 sm:pt-7 pb-5 sm:pb-6 border-b border-gray-100">
         <StepIndicator current={step} completedSteps={form.stepsCompleted || []} onStepClick={onStepClick} />
       </div>
 
       {/* Approver banner */}
       {isApprover && (
-        <div className="mx-8 mt-6 flex items-center gap-3 px-4 py-3 bg-blue-50 border border-blue-200 rounded-xl">
+        <div className="mx-4 sm:mx-8 mt-6 flex items-center gap-3 px-4 py-3 bg-blue-50 border border-blue-200 rounded-xl">
           <SafeIcon icon="FiEye" className="text-blue-500 text-sm flex-shrink-0" />
           <p className="text-xs font-semibold text-blue-700">
             You are the approval reviewer for this report. Review all steps, then approve on the last step to publish.
@@ -30,7 +30,7 @@ const WizardShell = ({
       )}
 
       {/* Step content */}
-      <div className="px-8 py-7">
+      <div className="px-4 sm:px-8 py-5 sm:py-7">
         {loading ? (
           <div className="space-y-4 animate-pulse">
             {Array.from({ length: 4 }).map((_, i) => (
@@ -67,7 +67,7 @@ const WizardShell = ({
       </div>
 
       {/* Footer navigation */}
-      <div className="px-8 py-5 border-t border-gray-100 bg-gray-50/50 rounded-b-3xl flex items-center justify-between">
+      <div className="px-4 sm:px-8 py-4 sm:py-5 border-t border-gray-100 bg-gray-50/50 rounded-b-3xl flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs text-gray-400 flex items-center gap-1.5">
           <SafeIcon icon={isReadOnly ? 'FiEye' : 'FiShield'} className="text-xs" />
           {isApprover
@@ -76,7 +76,7 @@ const WizardShell = ({
               ? `Step ${step} of ${TOTAL_STEPS} · read-only view`
               : `Step ${step} of ${TOTAL_STEPS} · saved on Next`}
         </p>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 [&>button]:flex-1 sm:[&>button]:flex-none [&>button]:justify-center">
           <button
             onClick={onBack}
             disabled={saving}

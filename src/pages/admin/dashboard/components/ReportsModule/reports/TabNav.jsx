@@ -9,6 +9,7 @@ export const STEPS = [
 ];
 
 const StepIndicator = ({ current, completedSteps = [], onStepClick }) => (
+  <div>
   <div className="flex items-center w-full">
     {STEPS.map((step, i) => {
       const done      = current > step.id;
@@ -30,7 +31,8 @@ const StepIndicator = ({ current, completedSteps = [], onStepClick }) => (
             } ${clickable ? 'group-hover/step:ring-2 group-hover/step:ring-offset-1 group-hover/step:ring-green-400' : ''}`}>
               {done ? <SafeIcon icon="FiCheck" className="text-sm" /> : step.id}
             </div>
-            <span className={`text-sm font-bold whitespace-nowrap transition-colors ${
+            {/* Labels only fit side-by-side on wide screens; small screens show the active one below */}
+            <span className={`${active ? 'hidden sm:inline' : 'hidden xl:inline'} text-sm font-bold whitespace-nowrap transition-colors ${
               active    ? 'text-[#0B0D0F]'  :
               done      ? 'text-gray-500'   :
                           'text-gray-400'
@@ -39,11 +41,15 @@ const StepIndicator = ({ current, completedSteps = [], onStepClick }) => (
             </span>
           </div>
           {i < STEPS.length - 1 && (
-            <div className={`flex-1 h-px mx-4 transition-colors ${done ? 'bg-green-300' : 'bg-gray-200'}`} />
+            <div className={`flex-1 h-px mx-2 sm:mx-4 min-w-[12px] transition-colors ${done ? 'bg-green-300' : 'bg-gray-200'}`} />
           )}
         </div>
       );
     })}
+  </div>
+  <p className="sm:hidden mt-3 text-sm font-bold text-[#0B0D0F]">
+    {STEPS.find(s => s.id === current)?.label}
+  </p>
   </div>
 );
 
